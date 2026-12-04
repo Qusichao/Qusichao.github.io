@@ -19,7 +19,7 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Rebuild papers.bib from ORCID
+      - name: Append new publications from ORCID
         run: python bin/update_publications.py
       - name: Commit and deploy if changed
         env:
