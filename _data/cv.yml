@@ -53,18 +53,23 @@
       description:
         - <u>Research Direction:</u> Wave Absorption Metamaterials
         - <u>Advisor:</u>  Prof. Ping Sheng
-        - <u>Courses GPA:</u> 4.2/4.3
        
     - title: Bsc in Physics
       institution: Nanjing University (NJU), Nanjing, China
       year: 2019
       description:
-        - <u>Core Physics GPA:</u> 91.3/100
-        - <u>Core Math GPA:</u> 92.3/100
+        - <u>Elite Program (拔尖计划)</u>
+        - <u>Thesis Advisor:</u> Prof. Zhenlin Wang
 
 - title: Academic Programs
   type: time_table
   contents:
+    - title:  Visiting Fellow
+      institution: Department of Applied Mathematics and Theoretical Physics, University of Cambridge, Cambridge, UK
+      year: Oct 2024 - Nov 2024
+      description:
+        - <u>Collaborator:</u> Prof. I. David Abrahams
+
     - title:  Research Assistant
       institution: Hong Kong University of Science and Technology (HKUST), Hong Kong, China
       year: Nov 2018 
@@ -112,18 +117,12 @@
       -  National Inspirational Scholarship, Nanjing University 
 
 
-- title: Languages
-  type: list
-  contents:
-    - <u>English:</u> IELTS 7.0 , CET-6 600/710
-    - <u>Chinese:</u> Mothertongue
-
 - title: Computer Skills
   type: list
   contents:
-    - <u>Advanced Knowledge:</u> MATLAB, COMSOL Multiphysics, LATEX
-    - <u>Intermediate Knowledge:</u> Python, Mathematica, CST, COMSOL with MATLAB livelink
-    - <u>Basic Knowledge:</u> Adobe Illustrator, FreeCAD, SolidWorks
+    - <u>Agent coding:</u> Agent coding (e.g., WorkBuddy)
+    - <u>Core tools:</u> MATLAB, COMSOL Multiphysics, LATEX
+    - <u>Others:</u> Python, Mathematica, CST, COMSOL with MATLAB livelink, Adobe Illustrator, FreeCAD, SolidWorks
 
 
 - title: Teaching (as Teaching Assistant at HKUST)
