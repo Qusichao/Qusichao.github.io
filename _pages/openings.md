@@ -16,6 +16,8 @@ The [University of Macau](https://www.um.edu.mo/) (UM) is the top-ranked (and on
 
 The [Institute of Applied Physics and Materials Engineering](https://iapme.um.edu.mo/) (IAPME), established in 2014, is dedicated to conducting internationally leading frontier research. The institute has a total floor area of approximately 7,000 square meters and houses research equipment valued at over HKD 120 million. IAPME’s research strength is also reflected in international rankings, including a global ranking of 51–100 in Condensed Matter Physics, and a position among the top 1% globally in Materials Science according to ESI standards.
 
+**Contact Information**: Interested applicants should submit the following via email: 1) a CV/resume; 2) academic transcripts; 3) proof of awards/honors (if applicable). Contact: [qsc4977@gmail.com](mailto:qsc4977@gmail.com) or [squ@connect.ust.hk](mailto:squ@connect.ust.hk) (the supervisor's University of Macau email has not yet been activated).
+
 </div>
 
 ## Research Directions
@@ -63,15 +65,5 @@ Applicants should possess one or more of the following qualifications:
 - A solid theoretical foundation in physics, underwater acoustics, ultrasonics, elastic waves, electromagnetic waves, or related interdisciplinary fields
 - Proficiency in numerical computation tools, such as COMSOL, MATLAB, and AI-assisted programming
 - Experience in acoustic experiments, such as sound field measurement, vibration signal acquisition and post-processing (Candidates with experience in circuit system control and experimental platform setup will be given priority)
-
-## Contact Information (Always Open)
-
-<div class="openings-note" markdown="1">
-
-Interested applicants should submit the following via email: 1) a CV/resume; 2) academic transcripts; 3) proof of awards/honors (if applicable). Contact: [qsc4977@gmail.com](mailto:qsc4977@gmail.com) or [squ@connect.ust.hk](mailto:squ@connect.ust.hk) (the supervisor's University of Macau email has not yet been activated).
-
-Please use the email subject line "Applicant's Name – Position Applied For," and briefly describe your research experience and future interests, including the names and contact information of any referees (if available). The supervisor is eager to find talented candidates, and applicants whose backgrounds are a good match will receive an invitation for an online interview within one week, with the interview time to be arranged accordingly.
-
-</div>
 
 </div>

@@ -126,7 +126,9 @@ def build_entry(message, used_keys):
         ("doi", message["DOI"]),
     ]
     body = ",\n".join(f"  {name}={{{value}}}" for name, value in fields if value)
-    return year, title, f"@article{{{key},\n{body}\n}}\n"
+    # Priority flag: 1 if Qu is first author or marked corresponding (*), else 0.
+    qu_lead = bool(re.match(r"\s*Qu\*?,", author_field(authors)) or re.search(r"\bQu\*", author_field(authors)))
+    return year, title, f"@article{{{key},\n{body}\n}}\n", int(qu_lead)
 
 
 def main():
@@ -157,8 +159,10 @@ def main():
         print("Aborted without writing papers.bib.", file=sys.stderr)
         return 1
 
-    entries.sort(key=lambda item: (item[0], item[1]), reverse=True)
-    new_block = "\n".join(text for _, _, text in entries)
+    # Ordering rule: newest year first; within a year, papers where Qu is first author
+    # or corresponding author (marked with "*") come before the rest.
+    entries.sort(key=lambda item: (item[0], item[3], item[1]), reverse=True)
+    new_block = "\n".join(item[2] for item in entries)
 
     if existing_text:
         first_entry = re.search(r"^@", existing_text, re.M)
