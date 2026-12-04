@@ -4,7 +4,7 @@ title: Home
 permalink: /
 profile:
   align: right
-  image: ququ1.jpg
+  image: cambridge.jpg
   image_circular: false # crops the image to make it circular
   address: >
     <p>Institute of Applied Physics and Materials Engineering</p>
@@ -27,11 +27,5 @@ My research aims to understand and extend the theoretical limits of <mycss>acous
 2. <mystrong>Can the limit be broken?</mystrong> The classical bound rests on three assumptions: passivity, linearity, and time-invariance. My group and I challenge each one by making devices time-varying, nonlinear or active, and by coupling sound with electromagnetism and other physics, opening channels no single-physics device can reach.
 
 3. <mystrong>What can we do with it?</mystrong> Tiny sensors with sharper sensitivity, efficient underwater transducers, and acoustic imaging of coastal seabeds and human tissue. The same ideas can calm ultrasonic cavitation, spot hidden targets, quiet ducts and car cabins, and carry messages through the ocean.
-
-I am particularly fascinated by topics with the following features. I hope to attract collaborators and students who share this taste, people on the same wavelength:
-
-- Renewing physical understanding
-- Advancing analytical/numerical methods
-- Holding strong application potential
 
 I also serve as a reviewer for academic journals such as [Physical Review Letters](https://journals.aps.org/prl/), [Science Advances](https://www.science.org/journal/sciadv), [Physical Review B](https://journals.aps.org/prb/), [Physical Review Applied](https://journals.aps.org/prapplied/), [The Journal of the Acoustical Society of America](https://pubs.aip.org/asa/jasa), and [Journal of Sound and Vibration](https://www.sciencedirect.com/journal/journal-of-sound-and-vibration), and as an Early Career Editorial Advisory Member of [APS Open Science](https://journals.aps.org/aposs/).

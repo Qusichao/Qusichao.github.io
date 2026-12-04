@@ -607,7 +607,19 @@ footer.sticky-bottom {
     margin-top: 0;
 
     li {
+      position: relative;
       margin-bottom: 1rem;
+      padding-left: 1.15rem;
+
+      &::before {
+        content: "\2022";
+        position: absolute;
+        left: 0;
+        top: 0;
+        color: var(--global-theme-color);
+        font-weight: bold;
+        line-height: inherit;
+      }
 
       .preview {
         width: 100%;
@@ -646,21 +658,13 @@ footer.sticky-bottom {
 
       .journal-link,
       .title-link {
-        color: #1c5fa8;
+        color: var(--global-theme-color);
         font-weight: normal;
         text-decoration: none;
 
         &:hover {
-          color: #0d3d73;
+          color: var(--global-theme-color);
           text-decoration: underline;
-        }
-
-        html[data-theme='dark'] & {
-          color: #7cc4ff;
-
-          &:hover {
-            color: #b3dcff;
-          }
         }
       }
 

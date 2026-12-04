@@ -159,9 +159,9 @@
         <!-- Title -->
         <span class="title">
           {%- if entry.doi -%}
-            <a class="title-link" href="https://doi.org/{{ entry.doi }}" target="_blank" rel="noopener"><em>{{ entry.title }}</em></a>
+            <a class="title-link" href="https://doi.org/{{ entry.doi }}" target="_blank" rel="noopener">{{ entry.title }}</a>
           {%- else -%}
-            <em>{{ entry.title }}</em>
+            {{ entry.title }}
           {%- endif -%}.
         </span>
 
@@ -184,7 +184,7 @@
         {%- else -%}
           {%- capture entrytype -%}{%- endcapture -%}
         {%- endif -%}
-        {%- capture periodical -%}{{ entrytype }}{%- if entry.volume -%}, {{ entry.volume }}{%- endif -%}{%- if entry.number -%}({{ entry.number }}){%- endif -%}{%- if entry.pages -%}, {{ entry.pages }}{%- endif -%}{%- endcapture -%}
+        {%- capture periodical -%}{{ entrytype }}{%- if entry.volume -%}, <em>{{ entry.volume }}</em>{%- endif -%}{%- if entry.number -%}({{ entry.number }}){%- endif -%}{%- if entry.pages -%}, {{ entry.pages }}{%- endif -%}{%- endcapture -%}
         <span class="periodical">
           {{ periodical | strip }}.
         </span>
