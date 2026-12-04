@@ -656,15 +656,20 @@ footer.sticky-bottom {
         font-weight: normal;
       }
 
-      .journal-link {
+      .journal-link,
+      .journal-link em {
         color: var(--global-theme-color);
         font-style: italic;
         text-decoration: none;
+      }
 
-        &:hover {
-          color: var(--global-theme-color);
-          text-decoration: underline;
-        }
+      mystrong {
+        color: var(--global-theme-color);
+      }
+
+      .journal-link:hover {
+        color: var(--global-theme-color);
+        text-decoration: underline;
       }
 
       .pdf-link {
@@ -1134,7 +1139,7 @@ nav[data-toggle="toc"] {
   }
 
   .openings-lead {
-    color: var(--global-theme-color);
+    color: var(--global-text-color);
     font-size: 1.05rem;
     font-weight: 600;
     line-height: 1.55;

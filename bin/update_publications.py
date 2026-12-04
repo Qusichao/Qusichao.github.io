@@ -126,9 +126,37 @@ def build_entry(message, used_keys):
         ("doi", message["DOI"]),
     ]
     body = ",\n".join(f"  {name}={{{value}}}" for name, value in fields if value)
-    # Priority flag: 1 if Qu is first author or marked corresponding (*), else 0.
-    qu_lead = bool(re.match(r"\s*Qu\*?,", author_field(authors)) or re.search(r"\bQu\*", author_field(authors)))
-    return year, title, f"@article{{{key},\n{body}\n}}\n", int(qu_lead)
+    text = f"@article{{{key},\n{body}\n}}\n"
+    return year, title, text, lead_flag(text)
+
+
+def lead_flag(entry_text):
+    """1 if Sichao Qu is first, co-first (firstauthor field) or corresponding (*), else 0."""
+    author = re.search(r"author=\{(.*?)\},\n", entry_text, re.S)
+    firstauthor = re.search(r"firstauthor=\{(.*?)\}", entry_text)
+    author = author.group(1) if author else ""
+    firstauthor = firstauthor.group(1) if firstauthor else ""
+    is_first = re.match(r"\s*Qu\b", author) is not None
+    is_corr = re.search(r"\bQu\*", author) is not None
+    is_cofirst = "Sichao Qu" in firstauthor
+    return int(is_first or is_corr or is_cofirst)
+
+
+def entry_year(entry_text):
+    match = re.search(r"year=\{(\d+)\}", entry_text)
+    return int(match.group(1)) if match else 0
+
+
+def reorder_bib(text):
+    """Sort all entries: newest year first; within a year, Qu-led/co-first/corresponding first.
+    Entries with the same (year, flag) keep their existing relative order."""
+    first_entry = re.search(r"^@", text, re.M)
+    if not first_entry:
+        return text
+    preamble, body = text[:first_entry.start()], text[first_entry.start():]
+    entries = [e.strip("\n") for e in re.split(r"\n(?=@)", body) if e.strip()]
+    entries.sort(key=lambda e: (-entry_year(e), -lead_flag(e)))
+    return preamble + "\n\n".join(entries) + "\n"
 
 
 def main():
@@ -159,19 +187,13 @@ def main():
         print("Aborted without writing papers.bib.", file=sys.stderr)
         return 1
 
-    # Ordering rule: newest year first; within a year, papers where Qu is first author
-    # or corresponding author (marked with "*") come before the rest.
-    entries.sort(key=lambda item: (item[0], item[3], item[1]), reverse=True)
-    new_block = "\n".join(item[2] for item in entries)
-
+    new_texts = [item[2] for item in entries]
     if existing_text:
-        first_entry = re.search(r"^@", existing_text, re.M)
-        split_at = first_entry.start() if first_entry else len(existing_text)
-        preamble, old_entries = existing_text[:split_at], existing_text[split_at:]
+        combined = existing_text.rstrip("\n") + "\n\n" + "\n".join(new_texts)
     else:
-        preamble, old_entries = HEADER, ""
-
-    OUTPUT.write_text(preamble + new_block + "\n\n" + old_entries, encoding="utf-8")
+        combined = HEADER + "\n".join(new_texts)
+    # Ordering rule applied to the whole list (existing + new), so the rule always holds.
+    OUTPUT.write_text(reorder_bib(combined), encoding="utf-8")
     print(f"Appended {len(entries)} new entries to {OUTPUT}")
     return 0
 
