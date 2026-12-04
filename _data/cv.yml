@@ -66,7 +66,7 @@
   contents:
     - title:  Visiting Fellow
       institution: Department of Applied Mathematics and Theoretical Physics, University of Cambridge, Cambridge, UK
-      year: Oct 2024 - Nov 2024
+      year: Oct 2024
       description:
         - <u>Collaborator:</u> Prof. I. David Abrahams
 
@@ -120,8 +120,7 @@
 - title: Computer Skills
   type: list
   contents:
-    - <u>Agent coding:</u> Agent coding (e.g., WorkBuddy)
-    - <u>Core tools:</u> MATLAB, COMSOL Multiphysics, LATEX
+    - <u>Core tools:</u> Agent coding (e.g., WorkBuddy), MATLAB, COMSOL Multiphysics, LATEX
     - <u>Others:</u> Python, Mathematica, CST, COMSOL with MATLAB livelink, Adobe Illustrator, FreeCAD, SolidWorks
 
 

@@ -158,18 +158,18 @@
 
         <!-- Title -->
         <span class="title">
-          {%- if entry.doi -%}
-            <a class="title-link" href="https://doi.org/{{ entry.doi }}" target="_blank" rel="noopener">{{ entry.title }}</a>
-          {%- else -%}
-            {{ entry.title }}
-          {%- endif -%}.
+          {{ entry.title }}.
         </span>
 
         <!-- Journal/Book title and date -->
         {% assign proceedings = "inproceedings,incollection" | split: ','%}
         {% assign thesis = "thesis,mastersthesis,phdthesis" | split: ','%}
         {% if entry.type == "article" -%}
-          {%- capture entrytype -%}<em>{{ entry.journal }}</em>{%- endcapture -%}
+          {%- if entry.doi -%}
+            {%- capture entrytype -%}<a class="journal-link" href="https://doi.org/{{ entry.doi }}" target="_blank" rel="noopener"><em>{{ entry.journal }}</em></a>{%- endcapture -%}
+          {%- else -%}
+            {%- capture entrytype -%}<em>{{ entry.journal }}</em>{%- endcapture -%}
+          {%- endif -%}
         {%- elsif proceedings contains entry.type -%}
           {%- capture entrytype -%}<em>In {{entry.booktitle}}</em> {%- endcapture -%}
         {%- elsif thesis contains entry.type -%}
