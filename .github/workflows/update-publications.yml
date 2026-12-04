@@ -22,8 +22,6 @@ jobs:
       - name: Append new publications from ORCID
         run: python bin/update_publications.py
       - name: Commit and deploy if changed
-        env:
-          GH_TOKEN: ${{ github.token }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -33,5 +31,4 @@ jobs:
           else
             git commit -m "Update publications from ORCID"
             git push
-            gh workflow run deploy.yml --ref master
           fi

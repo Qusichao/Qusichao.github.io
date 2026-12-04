@@ -5,6 +5,7 @@ permalink: /
 profile:
   align: right
   image: cambridge.jpg
+  image_alt: Sichao Qu at Cambridge
   image_circular: false # crops the image to make it circular
   address: >
     <p>Institute of Applied Physics and Materials Engineering</p>
@@ -28,4 +29,4 @@ My research aims to understand and extend the theoretical limits of <mycss>acous
 
 3. <mystrong>What can we do with it?</mystrong> Tiny sensors with sharper sensitivity, efficient underwater transducers, and acoustic imaging of coastal seabeds and human tissue. The same ideas can calm ultrasonic cavitation, spot hidden targets, quiet ducts and car cabins, and carry messages through the ocean.
 
-I also serve as a reviewer for academic journals such as [Physical Review Letters](https://journals.aps.org/prl/), [Science Advances](https://www.science.org/journal/sciadv), [Physical Review B](https://journals.aps.org/prb/), [Physical Review Applied](https://journals.aps.org/prapplied/), [The Journal of the Acoustical Society of America](https://pubs.aip.org/asa/jasa), and [Journal of Sound and Vibration](https://www.sciencedirect.com/journal/journal-of-sound-and-vibration), and as an Early Career Editorial Advisory Member of [APS Open Science](https://journals.aps.org/aposs/).
+I also serve as a reviewer for academic journals such as [Physical Review Letters](https://journals.aps.org/prl/), [Science Advances](https://www.science.org/journal/sciadv), [Physical Review B](https://journals.aps.org/prb/), [Physical Review Applied](https://journals.aps.org/prapplied/), [The Journal of the Acoustical Society of America](https://pubs.aip.org/asa/jasa), and [Journal of Sound and Vibration](https://www.sciencedirect.com/journal/journal-of-sound-and-vibration), and as an Early Career Editorial Advisory Member of [APS Open Science](https://journals.aps.org/apsos).

@@ -57,7 +57,7 @@
 
           {%- assign is_first_author = false -%}
           {%- for author in firstauthors -%}
-            {%- if author contains author_name orauthor contains author_last_name -%}
+            {%- if author contains author_name or author contains author_last_name -%}
               {%- assign is_first_author = true -%}
             {%- endif -%}
           {%- endfor -%}
