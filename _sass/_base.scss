@@ -656,7 +656,6 @@ footer.sticky-bottom {
         font-weight: normal;
       }
 
-      .journal-link,
       .title-link {
         color: var(--global-theme-color);
         font-weight: normal;
@@ -665,6 +664,29 @@ footer.sticky-bottom {
         &:hover {
           color: var(--global-theme-color);
           text-decoration: underline;
+        }
+      }
+
+      .pdf-link {
+        display: inline-block;
+        margin-left: 0.5rem;
+        padding: 0.02rem 0.42rem;
+        font-size: 0.72rem;
+        font-weight: 600;
+        line-height: 1.55;
+        letter-spacing: 0.03em;
+        text-transform: uppercase;
+        color: var(--global-theme-color);
+        background-color: transparent;
+        border: 1px solid var(--global-theme-color);
+        border-radius: 3px;
+        text-decoration: none;
+        vertical-align: 0.06em;
+
+        &:hover {
+          color: #ffffff;
+          background-color: var(--global-theme-color);
+          text-decoration: none;
         }
       }
 
@@ -1081,5 +1103,69 @@ nav[data-toggle="toc"] {
     font-size: 0.875rem;
     margin-bottom: 0;
     padding-top: 0.5rem;
+  }
+}
+
+// Openings
+
+.openings {
+  .openings-intro,
+  .openings-note {
+    background-color: var(--global-card-bg-color);
+    border: 1px solid var(--global-divider-color);
+    border-left: 3px solid var(--global-theme-color);
+    border-radius: 4px;
+    padding: 1.15rem 1.4rem;
+    margin-bottom: 2rem;
+
+    p {
+      margin-bottom: 0.85rem;
+      line-height: 1.72;
+
+      &:last-child {
+        margin-bottom: 0;
+      }
+    }
+  }
+
+  .openings-note {
+    margin-top: 0.75rem;
+    margin-bottom: 1rem;
+  }
+
+  .openings-lead {
+    color: var(--global-theme-color);
+    font-size: 1.05rem;
+    font-weight: 600;
+    line-height: 1.55;
+    margin-bottom: 0.9rem;
+  }
+
+  h2 {
+    font-size: 1.35rem;
+    font-weight: 600;
+    border-top: 1px solid var(--global-divider-color);
+    padding-top: 1.15rem;
+    margin-top: 2.2rem;
+    margin-bottom: 0.9rem;
+  }
+
+  p,
+  li {
+    line-height: 1.72;
+  }
+
+  ul,
+  ol {
+    padding-left: 1.35rem;
+    margin-bottom: 1rem;
+  }
+
+  li {
+    margin-bottom: 0.4rem;
+  }
+
+  strong {
+    font-weight: 650;
   }
 }

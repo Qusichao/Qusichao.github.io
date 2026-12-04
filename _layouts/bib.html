@@ -169,14 +169,7 @@
         {% assign proceedings = "inproceedings,incollection" | split: ','%}
         {% assign thesis = "thesis,mastersthesis,phdthesis" | split: ','%}
         {% if entry.type == "article" -%}
-          {%- assign publication_pdf = site.data.publication_pdfs[entry.key] -%}
-          {%- if publication_pdf -%}
-            {%- capture entrytype -%}<a class="journal-link" href="{{ publication_pdf | prepend: '/assets/pdf/' | relative_url }}" target="_blank" rel="noopener"><em>{{ entry.journal }}</em></a>{%- endcapture -%}
-          {%- elsif entry.doi -%}
-            {%- capture entrytype -%}<a class="journal-link" href="https://doi.org/{{ entry.doi }}" target="_blank" rel="noopener"><em>{{ entry.journal }}</em></a>{%- endcapture -%}
-          {%- else -%}
-            {%- capture entrytype -%}<em>{{ entry.journal }}</em>{%- endcapture -%}
-          {%- endif -%}
+          {%- capture entrytype -%}<em>{{ entry.journal }}</em>{%- endcapture -%}
         {%- elsif proceedings contains entry.type -%}
           {%- capture entrytype -%}<em>In {{entry.booktitle}}</em> {%- endcapture -%}
         {%- elsif thesis contains entry.type -%}
@@ -188,6 +181,10 @@
         <span class="periodical">
           {{ periodical | strip }}.
         </span>
+        {%- assign pdf_file = site.data.publication_pdfs[entry.key] -%}
+        {%- if pdf_file -%}
+          <a class="pdf-link" href="{{ pdf_file | prepend: '/assets/pdf/' | relative_url }}" target="_blank" rel="noopener" title="Download PDF">PDF</a>
+        {%- endif -%}
         {%- if entry.note and entry.note != "" -%}
           <span class="note">{{ entry.note | strip }}</span>
         {%- endif -%}
