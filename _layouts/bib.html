@@ -4,16 +4,8 @@
       <div class="row">
         <!-- Entry bib key -->
         <div id="{{entry.key}}" class="col-sm-12">
-        <!-- Title -->
-        <div class="title">
-          {%- if entry.doi -%}
-            <a class="title-link" href="https://doi.org/{{ entry.doi }}" target="_blank" rel="noopener">{{ entry.title }}</a>
-          {%- else -%}
-            {{ entry.title }}
-          {%- endif -%}
-        </div>
         <!-- Author -->
-        <div class="author">
+        <span class="author">
         {% assign author_array_size = entry.author_array | size %}
 
         {% assign author_array_limit = author_array_size %}
@@ -41,13 +33,25 @@
             {%- endfor -%}
           {%- endif -%}
         
-          {%- if forloop.length > 1 -%}
-            {%- if forloop.first == false -%},&nbsp;{%- endif -%}
-            {%- if forloop.last and author_array_limit == author_array_size -%}and&nbsp;{%- endif -%}
+          {%- if forloop.index > 1 -%}
+            {%- if forloop.last and author_array_limit == author_array_size -%}
+              ,&nbsp;&amp;&nbsp;
+            {%- else -%}
+              ,&nbsp;
+            {%- endif -%}
           {%- endif -%}
         
           <!-- NEW: Check if author is a first author -->
           {%- assign author_name = author.first | append: " " | append: author.last -%}
+          {%- assign author_initials = "" -%}
+          {%- assign given_names = author.first | split: " " -%}
+          {%- for given_name in given_names -%}
+            {%- if given_name != "" -%}
+              {%- assign initial = given_name | remove: "." | slice: 0, 1 | append: "." -%}
+              {%- assign author_initials = author_initials | append: initial | append: " " -%}
+            {%- endif -%}
+          {%- endfor -%}
+          {%- assign author_initials = author_initials | strip -%}
           <!-- {%- assign is_first_author = firstauthors contains author_name -%} -->
           <!-- {%- assign is_first_author = firstauthors contains author_name -%} -->
 
@@ -90,23 +94,19 @@
             {%- endif -%}
           {%- endif -%} -->
 
-          {%- if author_is_self  -%}
-            {%- if is_first_author  -%}
-            <mystrong><u>{{author.first}} {{author.last}}</u></mystrong>
-           
-             {%- else -%}
-            <mystrong>{{author.first}} {{author.last}}</mystrong>
+          {%- if author_is_self -%}
+            {%- if is_first_author -%}
+              <mystrong><u>{{ author.last }}, {{ author_initials }}</u></mystrong>
+            {%- else -%}
+              <mystrong>{{ author.last }}, {{ author_initials }}</mystrong>
             {%- endif -%}
           {%- else -%}
-              {%- if is_first_author  -%}
-             <u>{{author.first}} {{author.last}}</u>
-             
-               {%- else -%}
-              {{author.first}} {{author.last}}
-
-             
-              {%- endif -%}
+            {%- if is_first_author -%}
+              <u>{{ author.last }}, {{ author_initials }}</u>
+            {%- else -%}
+              {{ author.last }}, {{ author_initials }}
             {%- endif -%}
+          {%- endif -%}
 
 
         {%- endfor -%}
@@ -121,12 +121,21 @@
           {%- endif -%}
           {%- assign more_authors_show = '' -%}
           {%- for author in entry.author_array offset: author_array_limit -%}
-            {%- assign more_authors_show = more_authors_show | append: author.first | append: " " | append: author.last -%}
+            {%- assign more_initials = "" -%}
+            {%- assign more_given_names = author.first | split: " " -%}
+            {%- for given_name in more_given_names -%}
+              {%- if given_name != "" -%}
+                {%- assign initial = given_name | remove: "." | slice: 0, 1 | append: "." -%}
+                {%- assign more_initials = more_initials | append: initial | append: " " -%}
+              {%- endif -%}
+            {%- endfor -%}
+            {%- assign more_initials = more_initials | strip -%}
+            {%- assign more_authors_show = more_authors_show | append: author.last | append: ", " | append: more_initials -%}
             {%- unless forloop.last -%}
-              {%- assign more_authors_show = more_authors_show | append: ", " -%}
+              {%- assign more_authors_show = more_authors_show | append: "; " -%}
             {%- endunless -%}
           {%- endfor -%}
-          , and
+          , …&nbsp;
           <span
               class="more-authors"
               title="click to view {{more_authors_hide}}"
@@ -144,8 +153,17 @@
               "
           >{{more_authors_hide}}</span>
         {%- endif -%}
+        ({{ entry.year }}).
+        </span>
 
-        </div>
+        <!-- Title -->
+        <span class="title">
+          {%- if entry.doi -%}
+            <a class="title-link" href="https://doi.org/{{ entry.doi }}" target="_blank" rel="noopener"><em>{{ entry.title }}</em></a>
+          {%- else -%}
+            <em>{{ entry.title }}</em>
+          {%- endif -%}.
+        </span>
 
         <!-- Journal/Book title and date -->
         {% assign proceedings = "inproceedings,incollection" | split: ','%}
@@ -153,9 +171,9 @@
         {% if entry.type == "article" -%}
           {%- assign publication_pdf = site.data.publication_pdfs[entry.key] -%}
           {%- if publication_pdf -%}
-            {%- capture entrytype -%}<a class="journal-link" href="{{ publication_pdf | prepend: '/assets/pdf/' | relative_url }}" target="_blank" rel="noopener">{{ entry.journal }}</a>{%- endcapture -%}
+            {%- capture entrytype -%}<a class="journal-link" href="{{ publication_pdf | prepend: '/assets/pdf/' | relative_url }}" target="_blank" rel="noopener"><em>{{ entry.journal }}</em></a>{%- endcapture -%}
           {%- elsif entry.doi -%}
-            {%- capture entrytype -%}<a class="journal-link" href="https://doi.org/{{ entry.doi }}" target="_blank" rel="noopener">{{ entry.journal }}</a>{%- endcapture -%}
+            {%- capture entrytype -%}<a class="journal-link" href="https://doi.org/{{ entry.doi }}" target="_blank" rel="noopener"><em>{{ entry.journal }}</em></a>{%- endcapture -%}
           {%- else -%}
             {%- capture entrytype -%}<em>{{ entry.journal }}</em>{%- endcapture -%}
           {%- endif -%}
@@ -166,20 +184,13 @@
         {%- else -%}
           {%- capture entrytype -%}{%- endcapture -%}
         {%- endif -%}
-        {%- if entry.month -%}
-          {%- capture entrymonth -%}{{ " " }}{{ entry.month | capitalize }}{%- endcapture -%}
+        {%- capture periodical -%}{{ entrytype }}{%- if entry.volume -%}, {{ entry.volume }}{%- endif -%}{%- if entry.number -%}({{ entry.number }}){%- endif -%}{%- if entry.pages -%}, {{ entry.pages }}{%- endif -%}{%- endcapture -%}
+        <span class="periodical">
+          {{ periodical | strip }}.
+        </span>
+        {%- if entry.note and entry.note != "" -%}
+          <span class="note">{{ entry.note | strip }}</span>
         {%- endif -%}
-        {%- if entry.year -%}
-          {%- capture entryyear -%}{{ " " }}{{entry.year}}{%- endcapture -%}
-        {%- endif -%}
-        {% assign entrytype_text = entrytype | strip_html | strip %}
-        {%- capture periodical -%}{{ entrytype }}{%- if entrytype_text != "" and entryyear != "" -%}, {%- endif -%}{{ entrymonth }}{{ entryyear }}{%- endcapture -%}
-        <div class="periodical">
-          {{ periodical | strip }}
-        </div>
-        <div class="periodical">
-          {{ entry.note | strip }}
-        </div>
 
           <!-- Links/Buttons -->
           <div class="links">

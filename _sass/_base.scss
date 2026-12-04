@@ -641,19 +641,13 @@ footer.sticky-bottom {
       }
 
       .title {
-        font-weight: bolder;
-
-        &::before {
-          content: "\2022";
-          color: var(--global-theme-color);
-          font-weight: bold;
-          margin-right: 0.5rem;
-        }
+        font-weight: normal;
       }
 
       .journal-link,
       .title-link {
         color: #1c5fa8;
+        font-weight: normal;
         text-decoration: none;
 
         &:hover {
