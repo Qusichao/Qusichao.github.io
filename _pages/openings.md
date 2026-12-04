@@ -33,9 +33,9 @@ The research group's interests include, but are not limited to, the following ar
 We welcome highly self-motivated applicants from the following academic/professional backgrounds:
 
 - Physics, Applied Physics, Acoustics, or Mechanics
-- Underwater Acoustic Engineering, Ocean Engineering, Biomimetic Materials and Devices
+- Underwater Acoustics, Ocean Engineering, Biomimetic Materials and Devices
 - Electrical, Electronic, Aerospace, or Civil Engineering
-- Mechanical Engineering, Naval Architecture/Marine Engineering, Materials Science and Engineering
+- Mechanical Engineering, Naval Architecture Engineering, Materials Science and Engineering
 - Computational Science, Applied Mathematics, and other related disciplines
 
 Applicants should possess one or more of the following qualifications:
