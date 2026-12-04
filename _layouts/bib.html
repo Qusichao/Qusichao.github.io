@@ -5,7 +5,13 @@
         <!-- Entry bib key -->
         <div id="{{entry.key}}" class="col-sm-12">
         <!-- Title -->
-        <div class="title">{{entry.title}}</div>
+        <div class="title">
+          {%- if entry.doi -%}
+            <a class="title-link" href="https://doi.org/{{ entry.doi }}" target="_blank" rel="noopener">{{ entry.title }}</a>
+          {%- else -%}
+            {{ entry.title }}
+          {%- endif -%}
+        </div>
         <!-- Author -->
         <div class="author">
         {% assign author_array_size = entry.author_array | size %}
@@ -145,7 +151,10 @@
         {% assign proceedings = "inproceedings,incollection" | split: ','%}
         {% assign thesis = "thesis,mastersthesis,phdthesis" | split: ','%}
         {% if entry.type == "article" -%}
-          {%- if entry.doi -%}
+          {%- assign publication_pdf = site.data.publication_pdfs[entry.key] -%}
+          {%- if publication_pdf -%}
+            {%- capture entrytype -%}<a class="journal-link" href="{{ publication_pdf | prepend: '/assets/pdf/' | relative_url }}" target="_blank" rel="noopener">{{ entry.journal }}</a>{%- endcapture -%}
+          {%- elsif entry.doi -%}
             {%- capture entrytype -%}<a class="journal-link" href="https://doi.org/{{ entry.doi }}" target="_blank" rel="noopener">{{ entry.journal }}</a>{%- endcapture -%}
           {%- else -%}
             {%- capture entrytype -%}<em>{{ entry.journal }}</em>{%- endcapture -%}
