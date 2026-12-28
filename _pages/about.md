@@ -23,7 +23,7 @@ I am an incoming Assistant Professor at the Institute of Applied Physics and Mat
 
 My research aims to understand and extend the theoretical limits of <mycss>acoustic metamaterials</mycss>, develop methods that go beyond them, and connect these advances to practical industrial applications. My future research program is organized around three central questions:
 
-1. <mystrong>What is the physical bandwidth limit of meta-devices?</mystrong> Bandwidth sets how broadly acoustic functions—from cloaking and negative refraction to absorbers and emitters—can be realized. The classical bound, derived for plane waves, has yet to be extended to higher-order modes, spherical waves, complex scattering, acoustic focusing, and multiphysics coupling.
+1. <mystrong>What is the physical bandwidth limit of meta-devices?</mystrong> Bandwidth sets how broadly acoustic functions—from cloaking and negative refraction to absorbers and emitters—can be realized. The classical bound, derived for plane waves, has yet to be extended to higher-order modes, spherical waves, complex scattering, and acoustic focusing.
 
 2. <mystrong>Can the limit be broken?</mystrong> The classical bound rests on three assumptions: passivity, linearity, and time-invariance. My group and I challenge each one by making devices time-varying, nonlinear or active, and by coupling sound with electromagnetism and other physics, opening channels no single-physics device can reach.
 
