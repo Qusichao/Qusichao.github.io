@@ -19,7 +19,7 @@ news: true  # includes a list of news items
 social: true  # includes a list of social icons at the bottom of the page
 ---
 
-I am an incoming Assistant Professor at the Institute of Applied Physics and Materials Engineering (IAPME), University of Macau.
+I am an Assistant Professor at the Institute of Applied Physics and Materials Engineering (IAPME), University of Macau.
 
 My research aims to understand and extend the theoretical limits of <mycss>acoustic metamaterials</mycss>, develop methods that go beyond them, and connect these advances to practical industrial applications. My future research program is organized around three central questions:
 
